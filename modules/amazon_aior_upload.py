@@ -492,31 +492,12 @@ def process_data(source_df: pd.DataFrame, bol_override: str = ""):
         inv_row["Value for Duty Code"] = "13"
         inv_row["Cargo Control Number"] = ccn
 
-        seller_country_norm = country_val.strip().upper()
-        
         buyer_name = get_val(first_row, b_name)
         buyer_addr = get_val(first_row, b_addr)
         buyer_city = get_val(first_row, b_city)
         buyer_postal = get_val(first_row, b_postal)
         buyer_state = get_val(first_row, b_state)
         buyer_country = get_val(first_row, b_country)
-
-        if seller_country_norm == "US":
-            # US Seller: keep standard Buyer_* and Seller_* mapping
-            vendor_addr = get_val(first_row, s_addr)
-            vendor_city = get_val(first_row, s_city)
-            vendor_postal = get_val(first_row, s_postal)
-            vendor_state = state_val
-            vendor_country = country_val
-        else:
-            # Non-US Seller (CY, CN, FR, GB, KR, IN, DE, NL, etc.):
-            # Delivery Party & Consignee address fields pull from Seller_*;
-            # Vendor address fields pull from Pickup_*
-            vendor_addr = get_val(first_row, pickup_addr_col)
-            vendor_city = get_val(first_row, pickup_city_col)
-            vendor_postal = get_val(first_row, pickup_postal_col)
-            vendor_state = pickup_state_val
-            vendor_country = pickup_country_val
 
         # Delivery Party
         inv_row["Delivery Party Name"] = buyer_name
@@ -544,11 +525,11 @@ def process_data(source_df: pd.DataFrame, bol_override: str = ""):
 
         # Vendor
         inv_row["Vendor Name"] = seller_name
-        inv_row["Vendor Address"] = vendor_addr #get_val(first_row, s_addr)
-        inv_row["Vendor City"] = vendor_city #get_val(first_row, s_city)
-        inv_row["Vendor Postal Code"] = vendor_postal #get_val(first_row, s_postal)
-        inv_row["Vendor State"] = vendor_state #state_val
-        inv_row["Vendor Country"] = vendor_country #country_val
+        inv_row["Vendor Address"] = get_val(first_row, s_addr)
+        inv_row["Vendor City"] = get_val(first_row, s_city)
+        inv_row["Vendor Postal Code"] = get_val(first_row, s_postal)
+        inv_row["Vendor State"] = state_val
+        inv_row["Vendor Country"] = country_val
         inv_row["Vendor Info Contact Name"] = seller_name
         inv_row["Vendor Info Email"] = "email@email.com"
         inv_row["Vendor Info Fax"] = "555-555-5555"
