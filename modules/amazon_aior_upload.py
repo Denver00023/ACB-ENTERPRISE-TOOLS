@@ -492,12 +492,31 @@ def process_data(source_df: pd.DataFrame, bol_override: str = ""):
         inv_row["Value for Duty Code"] = "13"
         inv_row["Cargo Control Number"] = ccn
 
+        seller_country_norm = country_val.strip().upper()
+        
         buyer_name = get_val(first_row, b_name)
         buyer_addr = get_val(first_row, b_addr)
         buyer_city = get_val(first_row, b_city)
         buyer_postal = get_val(first_row, b_postal)
         buyer_state = get_val(first_row, b_state)
         buyer_country = get_val(first_row, b_country)
+
+        if seller_country_norm == "US":
+            # US Seller: keep standard Buyer_* and Seller_* mapping
+            vendor_addr = get_val(first_row, s_addr)
+            vendor_city = get_val(first_row, s_city)
+            vendor_postal = get_val(first_row, s_postal)
+            vendor_state = state_val
+            vendor_country = country_val
+        else:
+            # Non-US Seller (CY, CN, FR, GB, KR, IN, DE, NL, etc.):
+            # Delivery Party & Consignee address fields pull from Seller_*;
+            # Vendor address fields pull from Pickup_*
+            vendor_addr = get_val(first_row, pickup_addr_col)
+            vendor_city = get_val(first_row, pickup_city_col)
+            vendor_postal = get_val(first_row, pickup_postal_col)
+            vendor_state = pickup_state_val
+            vendor_country = pickup_country_val
 
         # Delivery Party
         inv_row["Delivery Party Name"] = buyer_name
@@ -525,11 +544,11 @@ def process_data(source_df: pd.DataFrame, bol_override: str = ""):
 
         # Vendor
         inv_row["Vendor Name"] = seller_name
-        inv_row["Vendor Address"] = get_val(first_row, s_addr)
-        inv_row["Vendor City"] = get_val(first_row, s_city)
-        inv_row["Vendor Postal Code"] = get_val(first_row, s_postal)
-        inv_row["Vendor State"] = state_val
-        inv_row["Vendor Country"] = country_val
+        inv_row["Vendor Address"] = vendor_addr #get_val(first_row, s_addr)
+        inv_row["Vendor City"] = vendor_city #get_val(first_row, s_city)
+        inv_row["Vendor Postal Code"] = vendor_postal #get_val(first_row, s_postal)
+        inv_row["Vendor State"] = vendor_state #state_val
+        inv_row["Vendor Country"] = vendor_country #country_val
         inv_row["Vendor Info Contact Name"] = seller_name
         inv_row["Vendor Info Email"] = "email@email.com"
         inv_row["Vendor Info Fax"] = "555-555-5555"
@@ -673,16 +692,18 @@ def run():
         "the two-sheet template (**Invoices** & **Items**)."
     )
 
-    uploaded_file = st.file_uploader("Upload Source File (Excel or CSV)", type=["xlsx", "xls", "csv"])
+    uploaded_file = st.file_uploader("Upload Source File (Excel or CSV)", type=["xlsx", "xls", "csv", "txt"])
     
     BOL = st.text_input("**BOL # (Bill of Lading Number)**", placeholder="123-45678901")
 
     if uploaded_file is not None:
         try:
-            if uploaded_file.name.endswith(".csv"):
-                source_df = pd.read_csv(uploaded_file)
+            file_name_lower = uploaded_file.name.lower()
+            
+            if uploaded_file.name.endswith((".csv", ".txt")):
+                source_df = pd.read_csv(uploaded_file, sep=None, engine="python", dtype=str)
             else:
-                source_df = pd.read_excel(uploaded_file)
+                source_df = pd.read_excel(uploaded_file, dtype=str)
 
             st.success(
                 f"Successfully loaded `{uploaded_file.name}` with {len(source_df)} rows."
