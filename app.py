@@ -102,8 +102,8 @@ NAV_GROUPS = {
         "🔎 HSCODE SEARCH": "HSCODE",
     },
     
-    "Crimsonlogic GETS":{
-        "📊 IID DECLARATION UPLOAD": "GETS_IIDDECLRATIONUPLOAD"
+    "🍁 Crimsonlogic GETS":{
+        "💾 IID DECLARATION UPLOAD": "GETS_IIDDECLRATIONUPLOAD"
     }
 }
 
