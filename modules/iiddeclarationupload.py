@@ -980,7 +980,7 @@ def build_excel_bytes(sheets_data: dict) -> bytes:
 # Entry Point Called by app.py -> "iiddeclarationupload": iiddeclarationupload.run
 # ---------------------------------------------------------------------------
 def run():
-    st.title("🍁 CBSA Automated Multi-Sheet Customs Declaration & PGA Generator")
+    st.title("🍁 IID DECLARATION BULK UPLOAD GENERATOR")
     st.info(
         "Upload a flattened logistics manifest (`RLBE_*.xlsx`) and optional `IID MASTERFILE HSCODE.xlsx` "
         "to generate a compliant **15-sheet CBSA CARM / SWI Bulk Upload** workbook with automated PGA lookup & routing."
@@ -1019,10 +1019,10 @@ def run():
         )
     with u2:
         uploaded_master = st.file_uploader(
-            "2️⃣ Upload IID Masterfile HS Code (`IID MASTERFILE HSCODE.xlsx`)",
+            "2️⃣ Upload IID Masterfile HS Code (`IID MASTERFILE HSCODE.xlsx`) ",
             type=["xlsx"],
             key="iid_master_uploader",
-            help="Scans HS Codes and transfers (CFIA), (HC), (ECCC) fields and Related PGA Hints before generating output.",
+            help="Scans HS Codes and transfers (CFIA), (HC), (ECCC) fields and Related PGA Hints before generating output. https://reliablelogistics.sharepoint.com/:x:/s/Customs/cQoI8i_pzv1_RrfSck_lMfTcEgUD2Xe8mUGmdOwb1wmj2hPBMQ",
         )
 
     # Load Masterfile either from uploader or local workspace file if present
