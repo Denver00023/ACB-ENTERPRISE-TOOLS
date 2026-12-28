@@ -37,6 +37,8 @@ from modules import (
     hscode,
     bankofcanada,
     
+    #Crimsonlogic GETS MODULES
+    gets_iiddeclrationupload,
 
 )
 
@@ -98,6 +100,10 @@ NAV_GROUPS = {
         "📑 EZCLEAR": "EZCLEAR",
         "📦 Compress PDF": "COMPRESSPDF",
         "🔎 HSCODE SEARCH": "HSCODE",
+    },
+    
+    "Crimsonlogic GETS":{
+        "📊 IID DECLARATION UPLOAD": "GETS_IIDDECLRATIONUPLOAD"
     }
 }
 
@@ -160,7 +166,8 @@ for group_name, items in NAV_GROUPS.items():
         "HSCODE": hscode.run,
         "SPLIT PDF": splitpdf.run,
 
-
+        #Crimsonlogic GETS MODULES
+        "GETS_IIDDECLRATIONUPLOAD": gets_iiddeclrationupload.run
     }
 
 # ---------------- HOME PAGE ----------------
