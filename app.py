@@ -38,7 +38,7 @@ from modules import (
     bankofcanada,
     
     #Crimsonlogic GETS MODULES
-    gets_iiddeclrationupload,
+    iiddeclarationupload,
 
 )
 
@@ -167,7 +167,7 @@ for group_name, items in NAV_GROUPS.items():
         "SPLIT PDF": splitpdf.run,
 
         #Crimsonlogic GETS MODULES
-        "GETS_IIDDECLRATIONUPLOAD": gets_iiddeclrationupload.run
+        "GETS_IIDDECLRATIONUPLOAD": iiddeclarationupload.run,
     }
 
 # ---------------- HOME PAGE ----------------
